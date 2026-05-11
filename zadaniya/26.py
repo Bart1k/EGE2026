@@ -1444,33 +1444,71 @@ a = [int(x) for x in f]
 # print(k1, k3)
 
 
-f = open('files/banks.txt')
-n = int(f.readline())
+# f = open('files/banks.txt')
+# n = int(f.readline())
+# a = []
+# for i in f:
+#     st, d, t = [int(x) for x in i.split()]
+#     a.append((st, d, t))
+# a.sort()
+# ok1 = []
+# ok2 = []
+# k1 = k2 = 0
+# for st, d, t in a:
+#     ok1 = [x for x in ok1 if x > st]
+#     ok2 = [x for x in ok2 if x > st]
+#     if t == 1 or (t == 0 and len(ok1) <= len(ok2)):
+#         if len(ok1) == 0:
+#             ok1.append(st+d)
+#         elif len(ok1) < 14:
+#             ok1.append(max(ok1) + d)
+#         else:
+#             k2 += 1
+#     else:
+#         if len(ok2) == 0:
+#             ok2.append(st+d)
+#             k1 += 1
+#         elif len(ok2) < 14:
+#             ok2.append(max(ok2) + d)
+#             k1 += 1
+#         else:
+#             k2 += 1
+# print(k1, k2)
+
+
+# f = open('files/26task__8k9oc.txt')
+# n = int(f.readline())
+# st = []
+# ed = []
+# k = 0
+# for i in f:
+#     oz, act = [int(x) for x in i.split()]
+#     k += 1
+#     if oz < act:
+#         st.append([oz, k])
+#     else:
+#         ed.append([act, k])
+# st.sort()
+# ed.sort(reverse=1)
+# #print(st[-1], ed[0])
+# print(len(ed) - 1)
+
+
+f = open('files/26_15_23259.txt')
+n, m = [int(x) for x in f.readline().split()]
+data = [int(x) for x in f]
+
+ecip = data[:n]
+tel = data[n:]
+
+ecip.sort(reverse=1)
+tel.sort(reverse=1)
+
 a = []
-for i in f:
-    st, d, t = [int(x) for x in i.split()]
-    a.append((st, d, t))
-a.sort()
-ok1 = []
-ok2 = []
-k1 = k2 = 0
-for st, d, t in a:
-    ok1 = [x for x in ok1 if x > st]
-    ok2 = [x for x in ok2 if x > st]
-    if t == 1 or (t == 0 and len(ok1) <= len(ok2)):
-        if len(ok1) == 0:
-            ok1.append(st+d)
-        elif len(ok1) < 14:
-            ok1.append(max(ok1) + d)
-        else:
-            k2 += 1
-    else:
-        if len(ok2) == 0:
-            ok2.append(st+d)
-            k1 += 1
-        elif len(ok2) < 14:
-            ok2.append(max(ok2) + d)
-            k1 += 1
-        else:
-            k2 += 1
-print(k1, k2)
+for size in tel:
+    for x in ecip:
+        if x <= size:
+            a.append(x)
+            ecip.remove(x)
+            break
+print(len(a), max(a))
