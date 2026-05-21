@@ -554,22 +554,58 @@
 # print(int(b2))
 
 
-A = [[], []]
-for s in open('files/27_A_28946.txt'):
-    x,y = [float(d) for d in s.replace(',', '.').split()]
-    if y > 15:
+# A = [[], []]
+# for s in open('files/27_A_28946.txt'):
+#     x,y = [float(d) for d in s.replace(',', '.').split()]
+#     if y > 15:
+#         A[0].append([x, y])
+#     else:
+#         A[1].append([x, y])
+# B = [[], [], []]
+# for s in open('files/27_B_28946.txt'):
+#     x,y = [float(d) for d in s.replace(',', '.').split()]
+#     if y > 22:
+#         B[0].append([x, y])
+#     if y < 22 and x < 24:
+#         B[1].append([x, y])
+#     if x > 24:
+#         B[2].append([x, y])
+# from math import *
+# def centr(cl):
+#     m = []
+#     for p in cl:
+#         s = sum(dist(p, p1) for p1 in cl)
+#         m.append([s, p])
+#     return min(m)[1]
+# #print([len(cl) for cl in A]) #A[0]
+# c1a = centr(A[0])
+# a1 = [i for i in A[0] if i[1] < c1a[1]]
+# #print(len(a1))
+# c2a = centr(A[1])
+# a2 = abs(c1a[0] - c2a[0])
+# #print(int(a2*10000))
+# #print([len(cl) for cl in B]) #B[2]
+
+# c3b = centr(B[2])
+# b1 = [i for i in B[2] if abs(c3b[0]-i[0]) <=0.9 and abs(c3b[1]-i[1]) <= 0.9]
+# #print(len(b1))
+# c1b = centr(B[0])
+# c2b = centr(B[1])
+# b2 = abs(c1b[1] - c2b[1])
+# print(int(b2*10000))
+
+
+A = [[],[],[]]
+for s in open('files/27kab.txt'):
+    x, y = [float(d) for d in s.replace(',', '.').split()]
+    if x < 21:
         A[0].append([x, y])
-    else:
+    if x > 21 and x < 41:
         A[1].append([x, y])
-B = [[], [], []]
-for s in open('files/27_B_28946.txt'):
-    x,y = [float(d) for d in s.replace(',', '.').split()]
-    if y > 22:
-        B[0].append([x, y])
-    if y < 22 and x < 24:
-        B[1].append([x, y])
-    if x > 24:
-        B[2].append([x, y])
+    if x > 41:
+        A[2].append([x, y])
+#print([len(cl) for cl in A]) #A[0] - пасхалко, A[2] - min
+
 from math import *
 def centr(cl):
     m = []
@@ -577,19 +613,34 @@ def centr(cl):
         s = sum(dist(p, p1) for p1 in cl)
         m.append([s, p])
     return min(m)[1]
-#print([len(cl) for cl in A]) #A[0]
 c1a = centr(A[0])
-a1 = [i for i in A[0] if i[1] < c1a[1]]
-#print(len(a1))
 c2a = centr(A[1])
-a2 = abs(c1a[0] - c2a[0])
-#print(int(a2*10000))
-#print([len(cl) for cl in B]) #B[2]
+c3a = centr(A[2])
 
-c3b = centr(B[2])
-b1 = [i for i in B[2] if abs(c3b[0]-i[0]) <=0.9 and abs(c3b[1]-i[1]) <= 0.9]
-#print(len(b1))
-c1b = centr(B[0])
-c2b = centr(B[1])
-b2 = abs(c1b[1] - c2b[1])
-print(int(b2*10000))
+def findizgoy(cl):
+    center = centr(cl)
+    yadro = min(cl, key=lambda p: dist(p, center))
+    izgoy = max(cl, key=lambda p: dist(p, yadro))
+    return izgoy
+
+vozduh0 = max(A[0], key=lambda x: x[1])
+vozduh1 = max(A[1], key=lambda x: x[1])
+vozduh2 = max(A[2], key=lambda x: x[1])
+
+izgoy0 = findizgoy(A[0])
+izgoy1 = findizgoy(A[1])
+izgoy2 = findizgoy(A[2])
+#print(izgoy0, izgoy1, izgoy2)
+
+yadro0 = min(A[0], key=lambda p: dist(p, c1a))
+yadro1 = min(A[1], key=lambda p: dist(p, c2a))
+yadro2 = min(A[2], key=lambda p: dist(p, c3a))
+
+A1 = dist(max(A[0], key=lambda x: x[1]), findizgoy(A[2]))
+print(int(A1)*1000)
+
+A2 = dist(yadro0, vozduh0) + dist(yadro1, vozduh1) + dist(yadro2, vozduh2)
+print(int(A2)*1000)
+
+A3 = dist(izgoy0, izgoy1) + dist(izgoy1, izgoy2) + dist(izgoy2, izgoy0)
+print(int(A3)*1000)

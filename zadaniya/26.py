@@ -1494,21 +1494,21 @@ a = [int(x) for x in f]
 # print(len(ed) - 1)
 
 
-f = open('files/26_15_23259.txt')
-n, m = [int(x) for x in f.readline().split()]
-data = [int(x) for x in f]
+# f = open('files/26_15_23259.txt')
+# n, m = [int(x) for x in f.readline().split()]
+# data = [int(x) for x in f]
 
-ecip = data[:n]
-tel = data[n:]
+# ecip = data[:n]
+# tel = data[n:]
 
-ecip.sort(reverse=1)
-tel.sort(reverse=1)
+# ecip.sort(reverse=1)
+# tel.sort(reverse=1)
 
-a = []
-for size in tel:
-    for x in ecip:
-        if x <= size:
-            a.append(x)
-            ecip.remove(x)
-            break
-print(len(a), max(a))
+# a = []
+# for size in tel:
+#     for x in ecip:
+#         if x <= size:
+#             a.append(x)
+#             ecip.remove(x)
+#             break
+# print(len(a), max(a))
