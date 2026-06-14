@@ -1512,3 +1512,275 @@ a = [int(x) for x in f]
 #             ecip.remove(x)
 #             break
 # print(len(a), max(a))
+
+
+
+
+
+# f = open('files/26-2__2yr4z.txt')
+
+# k, n = [int(x) for x in f.readline().split()]
+# a = []
+# for i in f:
+#     st, ed = [int(x) for x in i.split()]
+#     a.append([st, ed])
+# a.sort()
+# c = mx = 0
+# cells = [[] for i in range(k)]
+# for i in a:
+#     for j in range(k):
+#         if (not cells[j]) or (i[0] > cells[j][-1][1]):
+#             cells[j].append(i)
+#             mx = max(mx, i[0])
+#             c += 1
+#             if mx == 1439:
+#                 print(j+1)
+#             break
+# #print(c, mx)
+
+
+# f = open('files/Задание_26__mixo__t7qt.txt')
+# n = int(f.readline())
+# a = []
+# for i in f:
+#     r, m = [int(x) for x in i.split()]
+#     a.append([r, m])
+# a.sort()
+# dosk = []
+# for i in range(len(a)-1):
+#     r1, m1 = a[i]
+#     r2, m2 = a[i+1]
+#     if r1 == r2 and m2 - m1 == 5:
+#         dosk.append([r1, m2-1])
+# print(dosk)
+
+
+
+# f = open('files/26_9__3ck5k (2).txt')
+# k = int(f.readline())
+# n = int(f.readline())
+
+# cam = [[] for i in range(n)]
+# a = []
+# for i in f:
+#     st, ed= [int(x) for x in i.split()]
+#     a.append([st, ed])
+# a.sort(key = lambda x: [x[0], -x[1]])
+# c = 0
+# for i in a:
+#     for j in range(n):
+#         if (not cam[j]) or (i[0] > cam[j][-1][1]):
+#             cam[j].append(i)
+#             c += 1
+#             if c == 100:
+#                 print(j+1)
+#             break
+# print(c)
+
+
+
+# f = open('files/26_6__4103i.txt')
+# n = int(f.readline())
+# day = [0]*1440
+# for i in f:
+#     x, y = i.split()
+#     x = int(x)
+#     y = int(y)
+#     for j in range(x, y+1):
+#         day[j] += 1
+# mx = max(day)
+# c = 0
+# for i in day:
+#     if i == mx:
+#         c += 1
+# print(c)
+
+#ВАЖНО ПЕРЕРЕШАТЬ
+# f = open('files/26_3__6wzob.txt')
+# n = int(f.readline())
+# a = []
+# for i in f:
+#     st, ed, pr = [int(x) for x in i.split()]
+#     a.append([st, ed, pr])
+# a.sort(key = lambda x: x[1])
+
+# price = [i[2] for i in a]
+# tm = [i[1] - i[0] + 1 for i in a]
+
+# for i in range(1, n):
+#     for j in range(i):
+#         if a[i][0] >= a[j][1] and a[i][2] + price[j] > price[i]:
+#             price[i] = a[i][2] + price[j]
+#             tm[i] = a[i][1] - a[i][0] + 1 + tm[j]
+#         elif a[i][0] >= a[j][1] and a[i][2] + price[j] == price[i]:
+#             if a[i][1] - a[i][0] + 1 + tm[j] < tm[i]:
+#                 tm[i] = a[i][1] - a[i][0] + 1 + tm[j]
+# mx = max(price) #629
+# for i in range(n):
+#     if price[i] == mx:
+#         print(tm[i])
+
+
+
+# f = open('files/26_19256 (1).txt')
+# n = int(f.readline())
+
+# a = []
+# for i in f:
+#     id, nm = [int(x) for x in i.split()]
+#     a.append([id, nm])
+# a.sort()
+# k = 1
+# ans = []
+# for i in range(len(a) - 1):
+#     id1, nm1 = a[i]
+#     id2, nm2= a[i+1]
+#     if id1 == id2 and nm2 - nm1 == 1:
+#         k += 1
+#         ans.append([k, id1])
+#     else:
+#         k = 1
+# otv = []
+# for i in ans:
+#     if i[0] == 148:
+#         otv.append(i)
+# print(otv)
+
+
+
+# f = open('files/26_2_23175.txt')
+# n, m = [int(x) for x in f.readline().split()]
+
+# mgr = [int(f.readline()) for i in range(n)]
+# norm = [int(x) for x in f]
+
+# mgr.sort(reverse=1)
+# norm.sort(reverse=1)
+# otv = []
+# for i in mgr:
+#     for j in norm:
+#         if j>=i:
+#             otv.append(i)
+#             norm.remove(j)
+#             break
+# #print(len(otv))
+# otv.sort(reverse=1)
+# print(otv[0])
+
+
+# f = open('files/26_6_23216.txt')
+# k, m = [int(x) for x in f.readline().split()]
+# n = int(f.readline())
+# cam = [[] for i in range(k)]
+# a = []
+# for i in f:
+#     st, ed = [int(x) for x in i.split()]
+#     a.append([st, ed])
+# a.sort()
+# sm = mx = 0
+# for i in a:
+#     for j in range(k):
+#         if (not cam[j]) or (i[0] > cam[j][-1][1]):
+#             cam[j].append(i)
+#             mx = max(mx, i[0])
+#             sm += 1
+#             if i[0] == 1389:
+#                 print(j+1)
+#             break
+# #print(sm*m)
+# #print(mx) #1389
+
+
+# f = open('files/26vit2 (1)_23157.txt')
+# a = []
+# for i in f:
+#     rm, st = [int(x) for x in i.split()]
+#     a.append([rm, st])
+# a.sort(reverse=1)
+# cor = [a.pop(11)]
+# for i in a:
+#     if cor[-1][0] - i[0] >= 7 and cor[-1][1] != i[1]:
+#         cor.append(i)
+# #print(len(cor))
+# print(cor[-1][0])
+
+
+# f = open('files/26_15_23259.txt')
+# n, m = [int(x) for x in f.readline().split()]
+# massa = [int(f.readline()) for i in range(n)]
+# norm = [int(x) for x in f]
+
+# massa.sort(reverse=1)
+# norm.sort(reverse=1)
+
+# ans = []
+# for i in massa:
+#     for j in norm:
+#         if j >= i:
+#             ans.append(i)
+#             norm.remove(j)
+#             break
+# print(len(ans), max(ans))
+
+
+# f = open('files/26_17643.txt')
+# n = int(f.readline())
+# a = []
+# sm = 0
+# for i in f:
+#     art, sale, st = [int(x) for x in i.split()]
+#     a.append([art, sale, st])
+#     sm += sale
+# avg = sm / len(a)
+# dor = [i for i in a if i[1] > 558.1075860688551]
+# des = [i for i in a if i[1] < 558.1075860688551]
+
+# cond = [x for x in dor if x[2] == 0]
+# cond.sort()
+# n46481 = [x for x in dor if x[0] == 46481 and x[2] == 1]
+# n51786 = [x for x in dor if x[0] == 51786 and x[2] == 1]
+# #print(len(n46481), len(n51786)) #46481 - кондидат
+# k = 1
+# ans = []
+# for i in range(len(cond) - 1):
+#     art1, sale1, st1 = cond[i]
+#     art2, sale2, st2 = cond[i+1]
+#     if art2 == art1:
+#         k += 1
+#         ans.append(k)
+#         #if k == 51:
+#             #print(cond[i]) #46481 or 51786
+#     else:
+#         k = 1
+# #print(max(ans)) #51
+# otv1 = 0
+# for i in cond:
+#     if i[0] == 46481 and i[2] == 0:
+#         otv1 += i[1]
+# #print(otv1)
+# otv2 = 0
+# for i in a:
+#     if i[0] == 46481 and i[2] == 1:
+#         otv2 += 1
+# print(otv2)
+
+
+
+# f = open('files/26_17687 (1).txt')
+
+# n = int(f.readline())
+# a = [int(x) for x in f]
+# print(len(a)//9) #1103
+# a.sort(reverse=1)
+# dor = []
+# ost = sum(a[1103:])
+# print(ost)
+
+
+f = open('files/26_4629 (1).txt')
+n = int(f.readline())
+a = [int(x) for x in f]
+a.sort(reverse=1)
+ost1 = sum(a[2500:])
+ost2 = sum(a[:2500])/2
+print(ost1+ost2)
