@@ -73,13 +73,39 @@
 # print(m)
 
 
+# s = open('files/24_21717.txt').readline()
+# m = 1203012030123012
+# c = ''
+# for r in range(len(s)):
+#     c += s[r]
+#     if c[-1] != 'Q':
+#         while c.count('RSQ') == 130: 
+#             m = min(m, len(c))
+#             c = c[1:]
+# print(m)
+
+
+
+
+# s = open('files/24_1144 (1).txt').readline()
+
+# m = 2131232131
+# c = ''
+# for r in range(len(s)):
+#     c += s[r]
+#     if c[-1] == 'A': c = 'A'
+#     while c[-1] == 'F': m = min(m, len(c))
+#     c = c[1:]
+# print(m)
+
+
+
 s = open('files/24_21717.txt').readline()
-m = 1203012030123012
+
 c = ''
+k = 0
+m = 2913919239129312
 for r in range(len(s)):
     c += s[r]
-    if c[-1] != 'Q':
-        while c.count('RSQ') == 130: 
-            m = min(m, len(c))
-            c = c[1:]
-print(m)
+    if c[-1] == 'Q': c = 'Q'
+    

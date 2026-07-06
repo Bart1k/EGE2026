@@ -176,11 +176,13 @@
 # print(min(m))
 
 # def f(x, y):
-#     return (x < a) and (y < 3*a) or (2*x + y > 128)
-# for a in range(1, 1000):
+#     return (x + y <= 28) or (y <=  x+2) or (y >= a)
+# for a in range(2000,1, -1):
 #     if all(f(x, y) == 1 for x in range(1, 1000) for y in range(1, 1000)):
 #         print(a)
-#         break
+        
+
+
 
 
 
@@ -283,3 +285,22 @@
 #     if x % 263 == 0 and x % 71 == 0:
 #         print(x)
 
+
+
+
+# for i in range(1, 100):
+#     if (1280*960*i)*24 <= 1392640*180:
+#         print(2**i)
+
+
+
+# for i in range(1, 1000000):
+#     if (4*192000*16*i) <= 967*2**23:
+#         print(i, i/60)
+
+
+
+
+for x in range(70, 91):
+    if x % 16 == 0:
+        print(x)

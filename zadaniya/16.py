@@ -140,9 +140,25 @@ from functools import *
 # print((f(257487)//683 + 67*f(257477))//f(257472))
 
 
-@lru_cache(10000)
-def f(n):
-    if n == 1: return 1
-    if n > 1: return f(n-1)*n
-for i in range(2, 210500): f(i)
-print(f(200026)//f(200025))
+# @lru_cache(10000)
+# def f(n):
+#     if n == 1: return 1
+#     if n > 1: return f(n-1)*n
+# for i in range(2, 210500): f(i)
+# print(f(200026)//f(200025))
+
+
+# def f(n):
+#     if n == 17256: return 1725800
+#     return (n-1)*f(n-1)
+# print((f(17258)+3*f(17257))/f(17256))
+
+
+
+
+# def f(n):
+#     if n == 3236: return 2*323800
+#     return n*f(n-1)
+# print((f(3238)/2 + f(3237))/f(3236))
+
+

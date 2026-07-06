@@ -179,13 +179,49 @@
 
 
 
-t = 14**1402 + 28**501 - 14**51 - 1400
-k = 0
-while t > 0:
-    if t % 14 == 12:
-        k += 1
-    t //= 14
-print(k)
+# t = 14**1402 + 28**501 - 14**51 - 1400
+# k = 0
+# while t > 0:
+#     if t % 14 == 12:
+#         k += 1
+#     t //= 14
+# print(k)
 
+
+
+
+# from string import *
+# def int(s, n):
+#     s = s[::-1]
+#     sm = 0
+#     for i in range(len(s)):
+#         sm += printable.index(s[i])*n**i
+#     return sm
+
+# for x in printable[:37]:
+#     a = int(f'98{x}31', 37) + int(f'1{x}924', 37)
+#     if a % 21 == 0:
+#         print(x, a//21)
+
+
+
+# for x in range(1000000, 1, -1):
+#     if x % 37 == 0 and x % 3737 == 0:
+#         print(x)
+
+
+from string import *
+
+def f(s, n):
+    s = s[::-1]
+    sm = 0
+    for i in range(len(s)):
+        sm += printable.index(s[i])*n**i
+    return sm
+
+for x in printable[:37]:
+    a = f(f'98{x}31', 37) + f(f'1{x}924', 37)
+    if a % 21 == 0:
+        print(x, a//21)
 
 

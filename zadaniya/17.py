@@ -71,3 +71,24 @@
 # ans = []
 # for i in range(len(a) - 2):
 
+
+
+# a = [int(x) for x in open('files/17_31124.txt')]
+# am = min(x for x in a if x > 0 and x % 33 == 0)
+# ans = []
+# for i in range(len(a) - 1):
+#     if a[i] != a[i+1] and abs(a[i]-a[i+1]) % am == 0:
+#         ans.append(a[i] + a[i+1])
+# print(len(ans), max(ans))
+
+
+
+# a = [int(x) for x in open('files/17_31155.txt')]
+# am = len([x for x in a if abs(x) % 100 == 0])
+# ans = []
+# for i in range(len(a) - 1):
+#     if ((a[i]<0)+(a[i+1]<0)) > 0 and (a[i] + a[i+1]) < am:
+#         ans.append(a[i] + a[i+1])
+# print(len(ans), max(ans))
+
+

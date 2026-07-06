@@ -10,10 +10,20 @@
 # print(apply_discount(100, 10))
 
 #3)
-def even_numbers(numbers):
-    result = []
-    for x in numbers:
-        if x % 2 == 0:
-            result.append(x)
-    return result
-print(even_numbers[1, 2, 5, 7, 8])
+# def even_numbers(numbers):
+#     result = []
+#     for x in numbers:
+#         if x % 2 == 0:
+#             result.append(x)
+#     return result
+# print(even_numbers[1, 2, 5, 7, 8])
+
+
+#4)
+# def spisok(ln):
+#     kv = dict()
+#     for i in range(ln): 
+#         kv[i] = i**2
+#     return kv
+
+# print(spisok(5))  

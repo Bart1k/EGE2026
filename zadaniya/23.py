@@ -70,8 +70,23 @@
 # print(f(1, 214, 0))
 
 #10)
-def f(c, e):
-    if c < e or c == 8: return 0
-    if c == e: return 1
-    if c > e: return f(c-1,e) + f(c-4,e) + f(c//3,e)
-print(f(19,14)*f(14,2))
+# def f(c, e):
+#     if c < e or c == 8: return 0
+#     if c == e: return 1
+#     if c > e: return f(c-1,e) + f(c-4,e) + f(c//3,e)
+# print(f(19,14)*f(14,2))
+
+
+
+# def f(c, e):
+#     p = str(c)
+#     if c > e: return 0
+#     if c == e: return 1
+#     if p.count('1')>0: return f(c+1, e) + f(int(p.replace('1', '2')), e)
+#     return f(c+1, e)
+
+# print(f(11, 92))
+
+
+
+

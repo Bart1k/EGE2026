@@ -723,23 +723,145 @@
 
 
 
-def fact(x):
-    d = []
-    i = 2
-    while i**2 < x:
-        while x % i == 0:
-            d.append(i)
-            x //= i
-        i += 1
-    if x > 1:
-        d.append(x)
-    return sorted(d)
+# def fact(x):
+#     d = []
+#     i = 2
+#     while i**2 < x:
+#         while x % i == 0:
+#             d.append(i)
+#             x //= i
+#         i += 1
+#     if x > 1:
+#         d.append(x)
+#     return sorted(d)
+# k = 0
+# for n in range(3502101, 10**10):
+#     if k == 5: break
+#     d = fact(n)
+#     if len(d) == 4:
+#         d1 = [x for x in d if 10 <= x <= 99 and str(x)[0] == str(x)[-1]]
+#         if len(d1) > 0:
+#             print(n, d[-1])
+#             k += 1
+
+
+
+# def div(x):
+#     d = set()
+#     for i in range(2, int(x**0.5)+1):
+#         if x % i == 0:
+#             d |= {i, x//i}
+#     return sorted(d)
+
+# for x in range(8007494155, 8008494155):
+#     d = [i for i in div(x) if len(div(i))==0]
+#     if len(d) > 1:
+#         m = max(d) + min(d)
+#         if m < 80000 or len(div(m)) > 0 or str(m).count('567')==0: continue
+#         if m > 80000 and len(div(m)) == 0 and str(m).count('567')==1:
+#             print(x, m)
+
+
+# def p(x):
+#     for i in range(2, int(x**0.5)+1):
+#         if x % i == 0:
+#             return [i] + p(x//i)
+#     return [x]
+
+# for x in range(8007494155, 8008494155):
+#     d = sorted( set(p(x)) )
+#     if len(d) > 1:
+#         m = max(d) + min(d)
+#         if m < 80000 or len(p(m)) != 1 or str(m).count('567')==0: continue
+#         if m > 80000 and len(p(m)) == 1 and str(m).count('567')==1:
+#             print(x, m) 
+
+
+
+
+# def p(x):
+#     for i in range(2, int(x**0.5)+1):
+#         if x % i == 0:
+#             return [i] + p(x//i)
+#     return [x]
+
+# for x in range(2626695892, 2636695892):
+#     d = p(x)
+#     if len(d) == 2 and str(d[0]).count('67')==1 and str(d[1]).count('67')==1:
+#         print(x, min(d))
+
+
+
+
+
+
+# def p(x):
+#     for i in range(2, int(x**0.5) + 1):
+#         if x % i == 0: 
+#             return [i] + p(x//i)
+#     return [x]
+
+# for x in range(8117600757, 8127600757):
+#     d = sorted( set(p(x)) )
+#     if len(d) > 1 and d[-1] != x:
+#         m = max(d) - min(d)
+#         if len(p(m)) != 1 or str(m).count('1') < 4: continue
+#         if len(p(m)) == 1 and str(m).count('1')>=4:
+#             print(x, m)         
+
+
+
+
+# def p(x):
+#     for i in range(2, int(x**0.5)+1):
+#         if x % i == 0:
+#             return [i] + p(x//i)
+#     return [x]
+
+# k = 0
+# for x in range(1000001, 2000001):
+#     if k == 5: break
+#     d = sorted( set(p(x)) )
+#     if len(d) == 3:
+#         print(x, max(d))
+#         k += 1
+
+
+
+
+# def p(x):
+#     for i in range(2, int(x**0.5) + 1):
+#         if x % i == 0:
+#             return [i] + p(x//i)
+#     return [x]
+
+# k = 0
+# for x in range(1200001, 2300001):
+#     if k == 5: break
+#     if len(p(x)) > 1:
+#         d = sorted(set(p(x)))
+#         if len(d)>1:
+#             m = max(d)+min(d)
+#             if m > 2000 and m % 10 == 8:
+#                 print(x, m)
+#                 k += 1
+
+
+
+
+def p(x):
+    for i in range(2, int(x**0.5) + 1):
+        if x % i == 0:
+            return [i] + p(x//i)
+    return [x]
+
 k = 0
-for n in range(3502101, 10**10):
+for x in range(8192000001, 8193000000):
     if k == 5: break
-    d = fact(n)
-    if len(d) == 4:
-        d1 = [x for x in d if 10 <= x <= 99 and str(x)[0] == str(x)[-1]]
-        if len(d1) > 0:
-            print(n, d[-1])
+    if len(p(x)) > 1:
+        d = sorted(set(p(x)))
+        m = min(d) + max(d)
+        if m <= 80000 or str(m).count('567') == 0 or len(p(m))!=1: continue
+        if m > 80000 and str(m).count('567') == 1 and len(p(m))==1:
+            print(x, m)
             k += 1

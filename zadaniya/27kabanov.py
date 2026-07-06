@@ -595,52 +595,332 @@
 # print(int(b2*10000))
 
 
-A = [[],[],[]]
-for s in open('files/27kab.txt'):
-    x, y = [float(d) for d in s.replace(',', '.').split()]
-    if x < 21:
-        A[0].append([x, y])
-    if x > 21 and x < 41:
-        A[1].append([x, y])
-    if x > 41:
-        A[2].append([x, y])
-#print([len(cl) for cl in A]) #A[0] - пасхалко, A[2] - min
+# A = [[],[],[]]
+# for s in open('files/27kab.txt'):
+#     x, y = [float(d) for d in s.replace(',', '.').split()]
+#     if x < 21:
+#         A[0].append([x, y])
+#     if x > 21 and x < 41:
+#         A[1].append([x, y])
+#     if x > 41:
+#         A[2].append([x, y])
+# #print([len(cl) for cl in A]) #A[0] - пасхалко, A[2] - min
 
-from math import *
+# from math import *
+# def centr(cl):
+#     m = []
+#     for p in cl:
+#         s = sum(dist(p, p1) for p1 in cl)
+#         m.append([s, p])
+#     return min(m)[1]
+# c1a = centr(A[0])
+# c2a = centr(A[1])
+# c3a = centr(A[2])
+
+# def findizgoy(cl):
+#     center = centr(cl)
+#     yadro = min(cl, key=lambda p: dist(p, center))
+#     izgoy = max(cl, key=lambda p: dist(p, yadro))
+#     return izgoy
+
+# vozduh0 = max(A[0], key=lambda x: x[1])
+# vozduh1 = max(A[1], key=lambda x: x[1])
+# vozduh2 = max(A[2], key=lambda x: x[1])
+
+# izgoy0 = findizgoy(A[0])
+# izgoy1 = findizgoy(A[1])
+# izgoy2 = findizgoy(A[2])
+# #print(izgoy0, izgoy1, izgoy2)
+
+# yadro0 = min(A[0], key=lambda p: dist(p, c1a))
+# yadro1 = min(A[1], key=lambda p: dist(p, c2a))
+# yadro2 = min(A[2], key=lambda p: dist(p, c3a))
+
+# A1 = dist(max(A[0], key=lambda x: x[1]), findizgoy(A[2]))
+# print(int(A1)*1000)
+
+# A2 = dist(yadro0, vozduh0) + dist(yadro1, vozduh1) + dist(yadro2, vozduh2)
+# print(int(A2)*1000)
+
+# A3 = dist(izgoy0, izgoy1) + dist(izgoy1, izgoy2) + dist(izgoy2, izgoy0)
+# print(int(A3)*1000)
+
+
+
+
+
+# a = [[], [], [], []]
+# for s in open('files/27_A_17917.txt'):
+#     x, y = [float(d) for d in s.split()]
+#     if y > 14:
+#         a[0].append([x, y])
+#     if x > 16:
+#         a[1].append([x, y])
+#     if y < 4:
+#         a[2].append([x, y])
+#     if y < 14 and y > 10 and x < 11:
+#         a[3].append([x, y])
+
+# from math import *
+# def center(cl):
+#     m = []
+#     for p in cl:
+#         s = sum(dist(p, p1) for p1 in cl)
+#         m.append([s, p])
+#     return min(m)[1]
+
+# c1a = center(a[0])
+# c2a = center(a[1])
+# c3a = center(a[2])
+# c4a = center(a[3])
+
+# p1 = (c1a[0]+c2a[0]+c3a[0]+c4a[0])/4
+# p2 = (c1a[1]+c2a[1]+c3a[1]+c4a[1])/4
+
+# print(int(p1*10000), int(p2*10000))
+
+
+
+# b = [[], [], []]
+# for s in open('files/27_B_23284.txt'):
+#     x, y = [float(d) for d in s.split()]
+#     if x < 11 and x > 0:
+#         b[0].append([x, y])
+#     if x < 19.5 and x > 11:
+#         b[1].append([x, y])
+#     if x > 19.5 and x < 26:
+#         b[2].append([x, y])
+
+# from math import *
+# def center(cl):
+#     m = []
+#     for p in cl:
+#         s = sum(dist(p, p1) for p1 in cl)
+#         m.append([s, p])
+#     return min(m)[1]
+
+# c1b = center(b[0])
+# c2b = center(b[1])
+# c3b = center(b[2])
+# print([len(cl) for cl in b])
+
+# q1 = min([dist(c1b, c2b), dist(c1b, c3b), dist(c2b, c3b)])
+# q2 = max([dist(c1b, c2b), dist(c1b, c3b), dist(c2b, c3b)])
+# print(abs(int(q1*10000)), abs(int(q2*10000)))
+
+
+
+# b = [[], [], []]
+# for s in open('files/27_B_23571.txt'):
+#     x, y = [float(d) for d in s.split()]
+#     if y > 14 and y < 22:
+#         b[0].append([x, y])
+#     if x > 20 and x < 30:
+#         b[1].append([x, y])
+#     if y < 14 and y > 0 and x < 20:
+#         b[2].append([x, y])
+
+# from math import *
+# def center(cl):
+#     m = []
+#     for p in cl:
+#         s = sum(dist(p, p1) for p1 in cl)
+#         m.append([s, p])
+#     return min(m)[1]
+
+# c1b = center(b[0])
+# c2b = center(b[1])
+# c3b = center(b[2])
+
+# r1 = min([dist(p1, p2) for p1 in b[0] for p2 in b[1]])
+# r2 = min([dist(p1, p2) for p1 in b[0] for p2 in b[2]])
+# r3 = min([dist(p1, p2) for p1 in b[2] for p2 in b[1]])
+# q1 = min([abs(int(r1*10000)), abs(int(r2*10000)),abs(int(r3*10000))])
+# print(q1)
+
+# r4 = max([dist(p1, p2) for p1 in b[0] for p2 in b[1]])
+# r5 = max([dist(p1, p2) for p1 in b[0] for p2 in b[2]])
+# r6 = max([dist(p1, p2) for p1 in b[2] for p2 in b[1]])
+# q2 = max([abs(int(r4*10000)), abs(int(r5*10000)),abs(int(r6*10000))])
+# print(q2)
+
+
+
+# a = [[], []]
+# for s in open('files/27_A_28946.txt'):
+#     x, y = [float(d) for d in s.replace(',', '.').split()]
+#     if y > 15:
+#         a[0].append([x, y])
+#     else:
+#         a[1].append([x, y])
+
+# from math import *
+# def centr(cl):
+#     m = []
+#     for p in cl:
+#         s = sum(dist(p, p1) for p1 in cl)
+#         m.append([s, p])
+#     return min(m)[1]
+
+# c1a = centr(a[0])
+# c2a = centr(a[1])
+
+# a1 = len([x for x in a[0] if x[1] < c1a[1]])
+# a2 = abs(c1a[0]-c2a[0])
+# #print(a1, int(a2*10000))
+
+# b = [[], [], []]
+# for s in open('files/27_B_28946.txt'):
+#     x, y = [float(d) for d in s.replace(',', '.').split()]
+#     if x > 24:
+#         b[0].append([x, y])
+#     if y > 23:
+#         b[1].append([x, y])
+#     if y < 23 and y > 0 and x < 24:
+#         b[2].append([x, y])
+
+# c1b = centr(b[0])
+# c2b = centr(b[1])
+# c3b = centr(b[2])
+
+# #print([len(cl) for cl in b]) #b[0]-min b[1]-max b[2]-sr
+
+# b1 = len([x for x in b[0] if abs(c1b[0]-x[0])<=0.9 and abs(c1b[1]-x[1]) <= 0.9])
+# b2 = abs(c2b[1]-c3b[1])
+# print(b1, int(b2*10000))
+
+
+# a = [[], []]
+# for s in open('files/27A_27780.txt'):
+#     x, y = [float(d) for d in s.replace(',', '.').split()]
+#     if y > 15:
+#         a[0].append([x, y])
+#     else:
+#         a[1].append([x, y])
+
+# from math import *
+# def centr(cl):
+#     m = []
+#     for p in cl:
+#         s = sum(dist(p, p1) for p1 in cl)
+#         m.append([s, p])
+#     return min(m)[1]
+
+# c1a = centr(a[0])
+# c2a = centr(a[1])
+
+# #print([len(cl) for cl in a])
+# r1 = dist(c1a, (1, 1.5))
+# r2 = dist(c2a, (1, 1.5))
+# a2 = r1 + r2
+# #print(int(a2*10000))
+
+
+# b = [[], [], []]
+# for s in open('files/27B_27780.txt'):
+#     x, y = [float(d) for d in s.replace(',', '.').split()]
+#     if x > 24:
+#         b[0].append([x, y])
+#     if y < 23 and x < 24:
+#         b[1].append([x, y])
+#     if y > 23:
+#         b[2].append([x, y])
+
+# c1b = centr(b[0])
+# c2b = centr(b[1])
+# c3b = centr(b[2])
+
+# #print([len(cl) for cl in b]) #b[0]-min b[1]-sr b[2]-max
+# r1 = len([x for x in b[0] if x != c2b and dist(x, c2b) <= 1.2])
+# r2 = len([x for x in b[1] if x != c2b and dist(x, c2b) <= 1.2])
+# r3 = len([x for x in b[2] if x != c2b and dist(x, c2b) <= 1.2])
+# #print(r1+r2+r3)
+# b2 = min([dist(p, c3b) for p in b[2] if p != c3b])
+# print(int(b2*10000))
+
+
+
+# A = [[], []]
+# for s in open('files/27_A_29076.txt'):
+#     x, y, t = s.split()
+#     x = float(x)
+#     y = float(y)
+#     a, b, c = t[0], t[1], t[2:]
+#     if y > 8:
+#         A[0].append([x, y, a+c, b])
+#     else:
+#         A[1].append([x, y, a+c, b])
+
+# def dist(p1, p2):
+#     x1, y1, t1, ex1 = p1
+#     x2, y2, t2, ex2 = p2
+#     return ((x2-x1)**2 + (y2-y1)**2)**0.5
+
+# def centr(cl):
+#     m = []
+#     for p in cl:
+#         s = sum(dist(p, p1) for p1 in cl)
+#         m.append([s, p])
+#     return min(m)[1]
+
+# c1a = centr(A[0])
+# c2a = centr(A[1])
+
+# r1 = len([x for x in A[0] if x[3] == '2'])
+# r2 = len([x for x in A[1] if x[3] == '2'])
+# #print(r1, r2)
+# print(int(c1a[0]*10000), int(c2a[1]*10000))
+
+
+
+
+dots = []
+for s in open('files/27_B_31233 (1).txt'):
+    x, y, t = s.split()
+    x, y = float(x), float(y)
+    a, b, c = t[0], t[1], t[2:]
+    dots.append([x, y, a+c, b])
+
+def dist(p1, p2):
+    x1, y1, z1, ex1 = p1
+    x2, y2, z2, ex2 = p2
+    return ((x2-x1)**2 + (y2-y1)**2)**0.5
+B = []
+while dots:
+    cluster = [dots.pop()]
+    for p in cluster:
+        sosed = [p1 for p1 in dots if dist(p, p1)<0.5]
+        cluster.extend(sosed)
+        for p1 in sosed: dots.remove(p1)
+    B.append(cluster)
+print([len(cl) for cl in B])  
 def centr(cl):
     m = []
     for p in cl:
         s = sum(dist(p, p1) for p1 in cl)
         m.append([s, p])
     return min(m)[1]
-c1a = centr(A[0])
-c2a = centr(A[1])
-c3a = centr(A[2])
 
-def findizgoy(cl):
-    center = centr(cl)
-    yadro = min(cl, key=lambda p: dist(p, center))
-    izgoy = max(cl, key=lambda p: dist(p, yadro))
-    return izgoy
 
-vozduh0 = max(A[0], key=lambda x: x[1])
-vozduh1 = max(A[1], key=lambda x: x[1])
-vozduh2 = max(A[2], key=lambda x: x[1])
+c1b = centr(B[0])
+c2b = centr(B[1])
+c3b = centr(B[2])
 
-izgoy0 = findizgoy(A[0])
-izgoy1 = findizgoy(A[1])
-izgoy2 = findizgoy(A[2])
-#print(izgoy0, izgoy1, izgoy2)
+r1 = len([x for x in B[0] if x[2] == 'KVI'])
 
-yadro0 = min(A[0], key=lambda p: dist(p, c1a))
-yadro1 = min(A[1], key=lambda p: dist(p, c2a))
-yadro2 = min(A[2], key=lambda p: dist(p, c3a))
+r2 = len([x for x in B[1] if x[2] == 'KVI'])
 
-A1 = dist(max(A[0], key=lambda x: x[1]), findizgoy(A[2]))
-print(int(A1)*1000)
+r3 = len([x for x in B[2] if x[2] == 'KVI'])
+r = min(r1, r2, r3)
+x1 = c3b[0]
+y1 = c3b[1]
+print(abs(int(x1*10000)), abs(int(y1*10000)))
 
-A2 = dist(yadro0, vozduh0) + dist(yadro1, vozduh1) + dist(yadro2, vozduh2)
-print(int(A2)*1000)
 
-A3 = dist(izgoy0, izgoy1) + dist(izgoy1, izgoy2) + dist(izgoy2, izgoy0)
-print(int(A3)*1000)
+while dots:
+    cluster = [dots.pop()]
+    for p in cluster:
+        sosed = [p1 for p1 in dots if dist(p, p1)<0.5]
+        cluster.extend(sosed)
+        for p1 in sosed: dots.remove(p1)
+    B.append(cluster)

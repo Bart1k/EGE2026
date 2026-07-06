@@ -1777,10 +1777,254 @@ a = [int(x) for x in f]
 # print(ost)
 
 
-f = open('files/26_4629 (1).txt')
+# f = open('files/26_4629 (1).txt')
+# n = int(f.readline())
+# a = [int(x) for x in f]
+# a.sort(reverse=1)
+# ost1 = sum(a[2500:])
+# ost2 = sum(a[:2500])/2
+# print(ost1+ost2)
+
+
+# f = open('files/26_28945.txt')
+# n = int(f.readline())
+# a = []
+# for i in f:
+#     st, d = [int(x) for x in i.split()]
+#     a.append([st, st+d])
+# a.sort(key = lambda x: x[1])
+# road = [a.pop(0)]
+# for i in a:
+#     if i[0] >= road[-1][1]:
+#         road.append(i)
+# #print(len(road))
+# print(road[-2])
+# for i in a:
+#     if i[0] > 9531:
+#         print(i)
+# print(10000-9816)
+
+
+
+
+
+# f = open('files/26_9847.txt')
+# n = int(f.readline())
+
+# day = [0]*1440
+# for i in f:
+#     x, y = [int(x) for x in i.split()]
+#     for j in range(x, y):
+#         day[j]+=1
+
+# mx = max(day)
+# print(mx) #644
+
+# for i in range(1440):
+#     if day[i] == 643:
+#         print(i+1)
+
+
+
+
+
+# f = open('files/26_31165.txt')
+
+# k, n = [int(x) for x in f.readline().split()]
+# a = []
+
+# for s in f:
+#     st, ed, t = s.split()
+#     a.append([int(st), int(ed), t])
+# a.sort()
+
+# sbor = [[] for i in range(k+1)]
+# c = mx1 = mx2 = 0
+# for i in a:
+#     if i[2] == 'A':
+#         for j in range(1, k+1, 2):
+#             if (not sbor[j]) or (i[0] >= sbor[j][-1][1] + 5):
+#                 sbor[j].append(i)
+#                 c += 1
+#                 mx1 = max(mx1, i[0])
+#                 if i[0] == mx1:
+#                     print(j)
+#                 break
+#     else:
+#         for j in range(2, k+1, 2):
+#             if (not sbor[j]) or (i[0] >= sbor[j][-1][1] + 5):
+#                 sbor[j].append(i)
+#                 c += 1
+#                 mx2 = max(mx2, i[0])
+#                 if i[0] == mx2:
+#                     print(j)
+#                 break
+# print(c)
+# mx = max(mx1, mx2)
+# print(mx, mx1, mx2)
+
+
+
+
+# f = open('files/26_31131.txt')
+# n, k = [int(x) for x in f.readline().split()]
+# a = []
+# for s in f:
+#     t, idd, r = s.split()
+#     a.append([t, int(idd), int(r)])
+
+# a.sort()
+# d = [0]*1000000
+# backup = []
+# server = 0
+# for t, idd, r in a:
+#     if int(t[:2]) < 12:
+#         d[idd] += r
+#     server += r
+#     if server > k:
+#         backup.append(server-r)
+#         server = r
+
+# backup.sort()
+# print(d.index(max(d)), backup[-1] + backup[-2])
+
+
+
+
+# f = open('files/26_31232 (1).txt')
+# n, k = [int(x) for x in f.readline().split()]
+# a = []
+# for i in f:
+#     t, idd, r = i.split()
+#     a.append([t, int(idd), int(r)])
+# a.sort()
+# obl = [0]*1000000
+# backup = []
+# server = 0
+# for t, idd, r in a:
+#     obl[idd] += r
+# op = max(x for x in obl if x <= 150000)
+# print(op)
+
+
+
+# f = open('files/26_31131.txt')
+# n, k = [int(x) for x in f.readline().split()]
+# a = []
+# for i in f:
+#     t, idd, r = i.split()
+#     a.append([t, int(idd), int(r)])
+# a.sort()
+# backup = []
+# server = 0
+# b = [0]*1000000
+# for t, idd, r in a:
+#     if int(t[:2]) < 12:
+#         b[idd] += r
+#     server += r
+#     if server > k:
+#         backup.append(server - r)
+#         server = r
+# backup.sort()
+# print(max(b), b.index(max(b)), backup[-1] + backup[-2])
+
+
+
+
+
+
+
+# f = open('files/26_31232 (2).txt')
+# n, k = [int(x) for x in f.readline().split()]
+# a = []
+# for i in f:
+#     t, idd, r = i.split()
+#     a.append([t, int(idd), int(r)])
+# a.sort()
+# server = 0
+# backup = []
+# d = [0]*1000000
+# for t, idd, r in a:
+#     d[idd] += r
+#     if int(t[:2]) < 12:
+#         server += r
+#         if server > k:
+#             backup.append(server - r)
+#             server = r
+
+# mx = max(x for x in d if x <= 150000)
+# print(mx, backup[-1] + backup[-2])
+
+
+
+
+# f = open('files/26_31232 (2).txt')
+# n, k = [int(x) for x in f.readline().split()]
+# a = []
+# for i in f:
+#     t, idd, r = i.split()
+#     a.append([t, int(idd), int(r)])
+# a.sort()
+# mx = 0
+# d = [0]*1000000
+# backup = []
+# server = 0
+# for t, idd, r in a:
+#     d[idd] += r
+#     if int(t[:2]) < 12:
+#         server += r
+#         if server > k:
+#             backup.append(server-r)
+#             server = r
+# mx = max(x for x in d if x <= 150000)
+# print(mx, backup[-1] + backup[-2])
+
+
+
+
+# f = open('files/26_31165.txt')
+# k, n = [int(x) for x in f.readline().split()]
+# a = []
+# for i in f:
+#     st, ed, t = i.split()
+#     a.append([int(st), int(ed), t])
+# a.sort()
+# sad = [[] for i in range(k)]
+# #print(len(sad) == k)
+# c = 0
+# for i in a:
+#     if i[2] == 'A':
+#         for j in range(1, k, 2):
+#             if not(sad[j]) or (i[0] >= sad[j][-1][1]+5):
+#                 sad[j].append(i)
+#                 c += 1
+#                 break
+#     else:
+#         for j in range(0, k, 2):
+#             if not(sad[j]) or (i[0] >= sad[j][-1][1]+5):
+#                 sad[j].append(i)
+#                 c += 1
+#                 break
+# print(c)
+            
+
+
+
+
+
+f = open('files/26_9847.txt')
 n = int(f.readline())
-a = [int(x) for x in f]
-a.sort(reverse=1)
-ost1 = sum(a[2500:])
-ost2 = sum(a[:2500])/2
-print(ost1+ost2)
+a = []
+tm = [0]*1440
+for i in f:
+    st, ed = [int(x) for x in i.split()]
+    a.append([st, ed])
+
+for st, ed in a:
+    for j in range(st, ed):
+        tm[j] += 1
+#print(max(tm))
+
+for i in range(1440):
+    if tm[i] == 643:
+        print(i)

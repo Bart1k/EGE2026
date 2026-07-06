@@ -168,11 +168,48 @@
 
 
 
+# from ipaddress import *
+# net = ip_network('172.16.96.0/255.255.224.0', 0)
+# k = 0
+# for ip in net:
+#     t = f'{ip:b}'
+#     if t.count('1') % 2 == 0:
+#         k += 1
+# print(k)
+
+
 from ipaddress import *
-net = ip_network('172.16.96.0/255.255.224.0', 0)
-k = 0
-for ip in net:
-    t = f'{ip:b}'
-    if t.count('1') % 2 == 0:
-        k += 1
-print(k)
+# net = ip_network('98.71.254.171/255.248.0.0', 0)
+# for ip in net.hosts():
+#     b = f'{ip:b}'
+#     if b.count('1') % 7 == 0:
+#         print(ip)
+#         break 
+
+
+# for mask in range(0, 33):
+#     net = ip_network(f'111.233.75.16/{mask}', 0)
+#     print(net, 2**(32-mask))
+
+# k = 0
+# net = ip_network('10.22.44.0/255.255.252.0', 0)
+# for ip in net.hosts():
+#     b = f'{ip:b}'
+#     if b.count('1') % 2 == 0:
+#         k += 1
+# print(k)
+
+
+# for mask in range(0, 33):
+#     net = ip_network(f'142.198.113.106/{mask}', 0)
+#     print(net)
+
+
+for mask in range(0, 33):
+    net1 = ip_network(f'157.220.185.237/{mask}', 0)
+    net2 = ip_network(f'157.220.184.230/{mask}', 0)
+    if net1 == net2:
+        for ip in net1:
+            b = f'{ip:b}'
+            if b.count('1') == 15:
+                print(mask)

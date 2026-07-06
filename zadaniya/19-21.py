@@ -80,7 +80,9 @@
 # print('21)', [s for s in range(17, 1000) if not f(s, 2) and f(s, 4)]) 
 
 
-def f(s, m):
-    if s == 1: return m % 2 == 0
+def f(s1, s2, m):
+    if s1 + s2 >= 45: return m % 2 == 0
     if m == 0: return 0
-    
+    h = [f(s1+s2, s2, m-1), f(s1, s1+s2, m-1)]
+    return any(h) if (m-1)%2==0 else any(h)
+print(19, [s for s in range(1, 37) if f(6, s, 2)]) 

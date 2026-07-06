@@ -1118,3 +1118,834 @@ from re import *
 # print(m)
 
 
+# s = open('files/1_24_23169.txt').readline()
+
+# for k in '0123456789': s = s.replace(k, '1')
+# m = z = 0
+# c = ''
+# for r in range(len(s)):
+#     c += s[r]
+#     if c[-1] == '1': z += 1
+#     if c[-1] == 'D': c = 'D'; z = 0
+#     if c[0] == 'D' and z == 50: m = max(m, len(c))
+# print(m)
+
+
+# s = open('files/24_2(1)_23182.txt').readline()
+
+# for k in '02468': s = s.replace(k, '2')
+# c = ''
+# m = z = 0
+# for r in range(len(s)):
+#     c += s[r]
+#     if c[-1] == '2': z += 1
+#     if c[-1] == 'R': c = 'R'; z = 0
+#     if c[0] == 'R' and z == 45: m = max(m, len(c))
+# print(m)
+
+
+# s = open('files/24_7824.txt').readline()
+# c = ''
+# m = 0
+# for k in 'ABC': s = s.replace(k, 'A')
+# for r in range(len(s)):
+#     c += s[r]
+#     while 'AAA' in  c: c = c[1:]
+#     m = max(m, len(c))
+# print(m)
+
+# from re import *
+# s = open('files/24_16269.txt').readline()
+# s = s.replace('XXXX', 'XX XX').replace('ZZZZ', 'ZZ ZZ').replace('YYYY', 'YY YY')
+# rg = r'(XX|YY|ZZ)+'
+# reg = rf'(?=({rg}))'
+# m = max(((x.group(1)) for x in finditer(reg, s)), key = len)
+# print(len(m))
+
+# s = open('files/24_4479.txt').readline()
+# rg = r'(AB|CAC)+'
+# reg = rf'(?=({rg}))'
+# m = max(((x.group(1)) for x in finditer(reg, s)), key = len)
+# print(len(m))
+
+
+# s = open('files/24_13715.txt').readline()
+# l = k = m = 0
+# for r in range(len(s)):
+#     if s[r-1] + s[r] == 'AB': k += 1
+#     while k > 50:
+#         if s[l] + s[l+1] == 'AB': k -= 1
+#         l += 1
+#     if k == 50:
+#         m = max(m, r - l + 1)
+# print(m)
+
+
+# s = open('files/24_1144 (1).txt').readline()
+# c = ''
+# m = 2103912903012039123
+# for r in range(len(s)):
+#     c += s[r]
+#     if c[-1] == 'A': c = 'A'
+#     if c[-1] == 'F' and c[0] == 'A' and len(c) > 2: m = min(m, len(c))
+# print(m)
+
+
+# s = open('files/24_1145.txt').readline()
+# c = ''
+# m = 1209390109239019023
+# for r in range(len(s)):
+#     c += s[r]
+#     if c[-1] == 'D': 
+#         if c[-1] == c[0] == 'D' and len(c) > 2: m = min(m, len(c))
+#         c = 'D'
+# print(m)
+
+
+# s = open('files/24_28943.txt').readline()
+# c = ''
+# m =  1231230912093091239012
+# for k in 'AEIOUY': s = s.replace(k, 'A')
+# for r in range(len(s)):
+#     c += s[r]
+#     if c[-1] == 'A':
+#         while c.count('20') >= 26:
+#             if c.count('20') == 26: m = min(m, len(c))
+#             c = c[1:]
+#         c = ''
+# print(m)
+
+
+# s = open('files/24_14512 (1).txt').readline()
+# c = ''
+# m = 0
+# for r in range(len(s)):
+#     c += s[r]
+#     if c[-1] in '18':
+#         if c[-1] != c[0] and c.count('B') == c.count('C'):
+#             m = max(m, len(c))
+#         c = c[-1]
+# print(m)        
+
+
+
+# s = open('files/24_23381.txt').readline()
+# c = ''
+# m = 0
+# for k in '02468': s = s.replace(k, '2')
+# for r in range(len(s)):
+#     c += s[r]
+#     if c[-1]  == '2':
+#         if len(set(c)) == 2 and len(c) > 2: 
+#             m = max(m, len(c))
+#         c = c[-1]
+# print(m)
+
+
+# s = open('files/24_21981.txt').readline()
+# c = ''
+# for k in 'GHIJKLMNOPQRSTUVWXYZ': s = s.replace(k, 'G')
+# m = 0
+# for r in range(len(s)):
+#     c += s[r]
+#     while c.count('G') > 0 or len(c) > 0 and c[0] == '0' or c.count('B') > 10: c = c[1:]
+#     if c.count('B') == 10: m = max(m, len(c))
+# print(m)
+
+# from re import *
+# s = open('files/24_22358.txt').readline()
+# rg = r'[1-9AB][0-9AB]+[0369]'
+# reg = rf'(?=({rg}))'
+# m = max(((x.group(1)) for x in finditer(reg, s)), key = lambda x: int(x, 12))
+# print(s.find(m))
+
+
+
+# from re import *
+# s = open('files/24_1__7boxw.txt').readline()
+# nm = r'([1234][01234]*|0)'
+# rg = rf'{nm}([-+]{nm})+'
+# reg = rf'(?=({rg}))'
+# m = max([x.group(1) for x in finditer(reg, s)], key = len)
+# print(m, len(m))
+
+
+
+# s = open('files/24_31230.txt').readline()
+# m = 213901203991023
+# c = ''
+# k = 0
+# for r in range(len(s)): 
+#     c += s[r]
+#     if c[-3:] == 'ABC': k += 1
+#     if c[-1] == 'C': 
+#         while k >= 110: 
+#             if k == 110:
+#                 m = min(m, len(c))
+#             if c[:3] == 'ABC' : k -= 1
+#             c = c[1:]
+# print(m)
+
+
+
+
+# s = open('files/24_26549 (1).txt').readline()
+
+# m = 0
+# c = ''
+# for r in range(len(s)):
+#     c += s[r]
+#     if c[-4:] == '2025':
+#         while c.count('2025') > 50: c = c[1:]
+#         if c.count('Y') >= 140 and c.count('2025') == 50: m = max(m, len(c))
+# print(m)
+
+
+
+# s = open('files/24_9169 (1).txt').readline()
+
+# c = ''
+# m = 219391298389123
+# for r in range(len(s)):
+#     c += s[r]
+#     while c.count('BAD') + c.count('FAT') == 3: 
+#         m = min(m, len(c))
+#         c = c[1:]
+# print(m)
+
+
+
+# s = open('files/24_1144 (1).txt').readline()
+# c = ''
+# m = 291392193912
+# for r in range(len(s)):
+#     c += s[r]
+#     if c[-1] == 'A': c = 'A'
+#     if c[-1] == 'F' and c[0] == 'A' and len(c) > 2: 
+#         m = min(m, len(c))
+# print(m)
+
+
+
+# s = open('files/24_1145 (1).txt').readline()
+# c = ''
+# m = 21039021903
+# for r in range(len(s)):
+#     c += s[r]
+#     if c[-1] == 'D':
+#         if c[0] == c[-1] and len(c) > 2:
+#             m = min(m, len(c))
+#         c = 'D'
+# print(m)
+
+
+
+# s = open('files/24_21717.txt').readline()
+# c = ''
+# m =  1231239123
+# for r in range(len(s)):
+#     c += s[r]
+#     if c[-1] != 'Q':
+#         while c.count('RSQ') >= 130:
+#             m = min(m, len(c))
+#             c = c[1:]
+# print(m)
+
+
+
+# s = open('files/24_28943.txt').readline()
+# c = ''
+# for j in 'EIOUY': s = s.replace(j, 'A')
+# m = 291391293012
+# for r in range(len(s)):
+#     c += s[r]
+#     if c[-1] == 'A':
+#         while c.count('20') >= 26:
+#             if c.count('20') == 26:
+#                 m = min(m, len(c))
+#             c = c[1:]
+#         c = ''
+# print(m)    
+
+
+
+# s = open('files/24_14512 (1).txt').readline()
+
+# c = ''
+# m = 0
+# for r in range(len(s)):
+#     c += s[r]
+#     if c[-1] in '0123456789':
+#         if c[0] != c[-1] and c.count('B') == c.count('C') and c.count('0') + c.count('1') + c.count('2') + c.count('3') + c.count('4') + c.count('5') + c.count('6') + c.count('7') + c.count('8') + c.count('9') == 2:
+#             m = max(m, len(c))
+#         c = c[-1]
+# print(m) 
+
+
+
+# s = open('files/24_23381.txt').readline()
+# for j in '02468': s = s.replace(j, '2')
+# c = ''
+# m = 0
+# for r in range(len(s)):
+#     c += s[r]
+#     if c[-1] == '2':
+#         if c[0] == c[-1] and len(set(c)) == 2:
+#             m = max(m, len(c))
+#         c = c[-1]
+# print(m)
+
+
+
+
+# s = open('files/24_31230.txt').readline()
+# c = ''
+# k = 0
+# m = 129391923912
+# for r in range(len(s)):
+#     c += s[r]
+#     if c[-3:] == 'ABC': k += 1
+#     if c[-1] == 'C':
+#         while k >= 110: 
+#             if k == 110: m = min(m, len(c))
+#             if c[:3] == 'ABC': k -= 1
+#             c = c[1:]
+# print(m)
+
+
+
+# s = open('files/1_24_23169 (1).txt').readline()
+# for j in '0123456789': s = s.replace(j, '0')
+# c = ''
+# m = 0
+# for r in range(len(s)):
+#     c += s[r]
+#     if c[-1] == 'D': c = 'D'
+#     if c.count('0') == 50: m = max(m, len(c))
+# print(m)
+
+
+
+# s = open('files/24 (2)_23213.txt').readline()
+# for j in '02468': s = s.replace(j, '0')
+# c = ''
+# m = 0
+# for r in range(len(s)):
+#     c += s[r]
+#     if c[-1] == '0': c = '0'
+#     if c.count('0') == 1 and c.count('S') == 35: m = max(m, len(c))
+# print(m)
+
+
+# from re import *
+# s = open('files/24_21421.txt').readline()
+# rg = r'([1-9AB][0-9AB]+[02468A])'
+# reg = rf'(?=({rg}))'
+# m = max([x.group(1) for x in finditer(reg, s)], key = len)
+# print(m, len(m))
+
+
+
+# s = open('files/24_21717.txt').readline()
+# c = ''
+# m = 192391293123
+# k = 0
+# for r in range(len(s)):
+#     c += s[r]
+#     if c[-3:] == 'RSQ': k += 1
+#     if c[-1] != 'Q':
+#         while k >= 130:
+#             if k == 130: m = min(m, len(c))
+#             if c[:3] == 'RSQ': k -= 1
+#             c = c[1:]
+# print(m)
+
+
+
+# from re import *
+# s = open('files/24_21908.txt').readline()
+# rg = r'[1-9ABCD][0-9ABCD]*[02468AC]'
+# reg = rf'(?=({rg}))'
+# m = max([x.group(1) for x in finditer(reg, s)], key = lambda x : int(x, 14))
+# print(len(m))
+
+
+
+
+# s = open('files/24_31230.txt').readline()
+# c = ''
+# m = 2913921939123
+# k = 0
+# for r in range(len(s)):
+#     c += s[r]
+#     if c[-3:] == 'ABC': k += 1
+#     if c[-1] == 'C':
+#         while k >= 110: 
+#             if k == 110: m = min(m, len(c))
+#             if c[:3] == 'ABC': k -= 1
+#             c = c[1:]
+# print(m)
+
+
+
+# s = open('files/24_2942.txt').readline()
+# from re import *
+# reg = r'(AC|AB)+'
+# m = max((x.group() for x in finditer(reg, s)), key = len)
+# print(len(m)//2)
+
+
+
+# s = open("files/24_26549 (1).txt").readline()
+
+# k = m = 0
+# c = ''
+# for r in range(len(s)):
+#     c += s[r]
+#     if c[-4:] == '2025':
+#         while c.count('2025') > 50: c = c[1:] 
+#         if c.count('2025') == 50 and c.count('Y') >= 140: m = max(m, len(c))
+# print(m)
+
+
+
+# s = open('files/24_9169 (1).txt').readline()
+# c = ''
+# m = 129391293
+# for r in range(len(s)):
+#     c += s[r]
+#     while c.count('BAD') + c.count('FAT') == 3: 
+#         m = min(m, len(c))
+#         c = c[1:]
+# print(m)
+
+
+
+# s = open('files/24_1144 (1).txt').readline()
+# c = ''
+# m = 291391293
+# for r in range(len(s)):
+#     c += s[r]
+#     if c[-1] == 'A': c = 'A'
+#     if c[-1] == 'F' and len(c) > 2:
+#         if c[0] == 'A': m = min(m, len(c))
+# print(m)
+
+
+
+# s = open('files/24_1145 (1).txt').readline()
+# c = ''
+# m = 201301023
+# for r in range(len(s)):
+#     c += s[r]
+#     if c[-1] == 'D':
+#         if c[0] == c[-1] and len(c) > 2: m = min(m, len(c))
+#         c = 'D'
+# print(m)
+
+
+
+# s = open('files/24_21717.txt').readline()
+# c = ''
+# m = 1238123
+# for r in range(len(s)):
+#     c += s[r]
+#     if c[-1] != 'Q':
+#         while c.count('RSQ') == 130:
+#             m = min(m, len(c))
+#             c = c[1:]
+# print(m)
+
+
+
+# s = open('files/24_28943.txt').readline()
+# c = ''
+# for z in 'AEIOUY': s = s.replace(z, 'A')
+# m = 213992139213
+# for r in range(len(s)):
+#     c += s[r]
+#     if c[-1] == 'A':
+#         while c.count('20') >= 26:
+#             if c.count('20') == 26 and c.count('A') == 1: m = min(m, len(c))
+#             c = c[1:]
+# print(m)
+
+
+
+
+# s = open('files/24_14512 (1).txt').readline()
+# c = ''
+# m = 0
+# for r in range(len(s)):
+#     c += s[r]
+#     if c[-1] in '0123456789':
+#         if c[0] != c[-1] and c.count('B') == c.count('C'): 
+#             m = max(m, len(c))
+#         c = c[-1]
+# print(m)
+
+
+
+
+# from re import *
+# s = open('files/24_21981.txt').readline()
+# reg = r'([1-9A-F][0-9A-F]*)'
+# reg = rf'(?=({reg}))'
+# mx = 0
+# for i in finditer(reg, s):
+#     t = i.group(1)
+#     if t.count('B') == 10:
+#         mx = max(mx, int(t, 16))
+#     if int(t, 16) == mx:
+#         print(len(t))
+
+
+
+# from re import *
+# s = open('files/24_22358.txt').readline()
+# reg = r'([1-9AB][0-9AB]*[0369])'
+# reg = rf'(?=({reg}))'
+# m = max([x.group(1) for x in finditer(reg, s)], key = lambda x: int(x, 12))
+# print(s.find(m))
+
+
+
+# from re import *
+# s = open('files/24_24895.txt').readline()
+# nm = r'[1-9]+'
+# rg = rf'{nm}([*+]{nm}){{39}}'
+# reg = rf'(?=({rg}))'
+# m = max([x.group(1) for x in finditer(reg, s)], key = len)
+# print(m, len(m))
+
+
+# from re import *
+# s = open('files/24_19970.txt').readline()
+# nm = r'([1-9][0-9]*[05]|0)'
+# rg = rf'{nm}([*+]{nm})+'
+# reg = rf'(?=({rg}))'
+# m = max([x.group(1) for x in finditer(reg, s)], key = len)
+# print(len(m))
+
+
+
+# from re import *
+# s = open('files/24_31129.txt').readline()
+# nm = r'([1234][01234]*|0)'
+# rg = rf'{nm}([*-]{nm})+'
+# reg = rf'(?=({rg}))'
+# m = max([x.group(1) for x in finditer(reg, s)], key = len)
+# print(len(m))
+
+
+# rim = dict()
+# for s in open('files/rim.txt'):
+#     d, r = s.split()
+#     rim[int(d)] = r
+
+# s = open('files/24_31160.txt').readline()
+# mn = 0
+# for i in range(1, 4000):
+#     if rim[i] in s:
+#         if len(rim[i]) == 13:
+#             print(i, rim[i])
+#         mn = max(mn, len(rim[i]))
+# #print(mn)
+
+
+
+
+# def fib(n):
+#     x, y = 0, 1
+#     while y < n:
+#         x, y = y, x+y
+#     return y == n
+
+# c = 0
+# for i in range(1000, 10**7+1):
+#     if fib(i) == True:
+#         j = [int(x) for x in str(i)]
+#         mx = max(j)
+#         mn = min(j)
+#         nw = int(str(mx)+str(mn))
+#         if nw >= 90:
+#             c += 1
+#     else:
+#         reversed_str = str(i)[::-1]
+#         if len(reversed_str) >= 2:
+#             nw = int(reversed_str[0] + reversed_str[1])
+#             if nw >= 90:
+#                 c += 1
+# print(c)
+
+
+
+
+
+# s = open('files/24_1077 (1).txt').readline()
+# c = ''
+# m = 0
+# for r in range(len(s)):
+#     c += s[r]
+#     while 'A' in c or 'B' in c or 'C' in c: c = c[1:]
+#     if all(c[i]<=c[i+1] for i in range(len(c)-1)): m = max(m, len(c))
+# print(m)
+
+
+# s = open('files/24_1144 (1).txt').readline()
+# c = ''
+# m = 324923492394
+# for r in range(len(s)):
+#     c += s[r]
+#     if c[-1] == 'A': c = 'A'
+#     if c[-1] == 'F' and len(c) > 2: m = min(m, len(c))
+# print(m)
+
+
+
+# s = open('files/24_1145 (1).txt').readline()
+# c = ''
+# m = 912300123
+# for r in range(len(s)):
+#     c += s[r]
+#     if c[-1] == 'D':
+#         if c[0] == c[-1] and len(c)> 2: 
+#             m = min(m, len(c))
+#         c = 'D'
+# print(m)
+
+
+
+# s = open('files/24_21717.txt').readline()
+# c = ''
+# k = 0
+# m = 32940923094
+# for r in range(len(s)):
+#     c += s[r]
+#     if c[-3:] == 'RSQ': k += 1
+#     if c[-1] != 'Q':
+#         while k == 130: 
+#             if c[:3] == 'RSQ': k -= 1
+#             m = min(m, len(c))
+#             c = c[1:]
+
+# print(m)
+
+
+# s = open('files/24_28943.txt').readline()
+# for z in 'AEIOUY': s = s.replace(z, 'A')
+# c = ''
+# k = 0
+# m = 2394929342
+# for r in range(len(s)):
+#     c += s[r]
+#     if c[-1] == 'A':
+#         while c.count('20') >= 26:
+#             if c.count('20') == 26: m = min(m, len(c))
+#             c = c[1:]
+#         c = ''
+# print(m)
+
+
+
+# s = open('files/24_14512 (1).txt').readline()
+# c = ''
+# m = 0
+# for r in range(len(s)):
+#     c += s[r]
+#     if c[-1] in '12345678':
+#         if c.count('B') == c.count('C') and c[0] != c[-1]: 
+#             m = max(m, len(c))
+#         c = c[-1]
+# print(m)
+
+
+
+# s = open('files/24_23381.txt').readline()
+# c = ''
+# m = 0
+# for r in range(len(s)):
+#     c += s[r]
+#     if c[-1] in '02468':
+#         if len(set(c)) <= 3:
+#             m = max(m, len(c))
+#         c = c[-1]
+# print(m)
+
+
+# from re import *
+# s = open('files/24_21981.txt').readline()
+# reg = r'([1-9A-F][0-9A-F]+)'
+# reg  = rf'(?=({reg}))'
+# m = 0
+# c = []
+# for i in finditer(reg, s):
+#     t = i.group(1)
+#     if t.count('B') == 10:
+#         m = max(m, int(t, 16))
+# #print(m)
+
+
+#print(len(hex(672622180843133398960527930293647425079729001498762297465106514728343521795421003848459610919417539811247343276394863001850752996350653247167805644595777481895424394129125944503357141931558754669741378302663414440246337819950502019782901921742469139792795106257904031994760268949911316111705385341748029824851500077392472179021627553860865100774031362224396707137173509274339670116503011036373913235029050705952060702964323730014)[2:]))
+
+
+# s = open('files/24_2422 (1).txt').readline()
+# c = ''
+# m = 0
+# for r in range(len(s)):
+#     c += s[r]
+#     while 'QW' in c: c = c[1:]
+#     m = max(m, len(c))
+# print(m)
+
+
+# s = open('files/24_31230.txt').readline()
+# c = ''
+# k = 0
+# m = 2934929342
+# for r in range(len(s)):
+#     c += s[r]
+#     if c[-3:] == 'ABC': k += 1
+#     if c[-1] == 'C':
+#         while k >= 110:
+#             if k == 110: m = min(m, len(c))
+#             if c[:3] == 'ABC': k -= 1
+#             c = c[1:]
+#     if r % 100000 == 0: print(r, len(c), m)
+# print(m)
+
+
+
+# s = open('files/1_24_23169 (1).txt').readline()
+# m = 0
+# for z in '0123456789': s = s.replace(z, '0')
+# c = ''
+# for r in range(len(s)):
+#     c += s[r]
+#     if c[-1] == 'D': c= 'D'
+#     if c.count('0') == 50: m = max(m, len(c))
+# print(m)
+
+
+# s = open('files/24_2478.txt').readline()
+# c = ''
+# m = 0
+# for r in range(len(s)):
+#     c += s[r]
+#     while len(c) >= 3 and c[-3] == c[-2] == c[-1]: c = c[-2:]
+#     m = max(m, len(c))
+# print(m)
+
+# from re import *
+# s = open('files/24_16269.txt').readline()
+# s = s.replace('XXXX', 'XX XX').replace('YYYY', 'YY YY').replace('ZZZZ', 'ZZ ZZ')
+# reg = r'(XX|YY|ZZ)+'
+# reg = rf'(?=({reg}))'
+# m = max([x.group(1) for x in finditer(reg, s)], key = len)
+# print(len(m))
+
+
+# s = open('files/24_19489.txt').readline()
+# l = m = k1 = k2 = 0
+# for r in range(len(s)):
+#     if s[r-2] + s[r-1] + s[r] == 'WWF': k1 += 1
+#     if s[r-4] + s[r-3] + s[r-2] + s[r-1] + s[r] == 'WSFWW': k2 += 1
+#     while k2 > 0:
+#         if s[l] + s[l+1] + s[l+2] == 'WWF': k1 -= 1
+#         if s[l] + s[l+1] + s[l+2] + s[l+3] + s[l+4] == 'WSFWW': k2 -= 1
+#         l += 1
+#     if k1 <= 120 and k2 == 0:
+#         m = max(m, r - l + 1)
+#     if r % 100000 == 0: print(r, len(s), m)
+# print(m)
+
+
+
+# s = open('files/24_26549 (1).txt').readline()
+# m = 0
+# c = ''
+# for r in range(len(s)):
+#     c += s[r]
+#     if c[-4:] == '2025':
+#         while c.count('2025') > 50: c = c[1:]
+#         if c.count('2025') == 50 and c.count('Y') >= 140: m = max(m, len(c))
+#     if r % 100000 == 0: print(r, len(s), m)
+# print(m)
+
+
+# s = open('files/24_1144 (1).txt').readline()
+# m = 324234234
+# c = ''
+# for r in range(len(s)):
+#     c += s[r]
+#     if c[-1] == 'A': c = 'A'
+#     if len(c)>2 and c[-1] == 'F': m = min(m, len(c))
+# print(m) 
+
+
+# s = open('files/24_1145 (1).txt').readline()
+# c = ''
+# m = 923492934
+# for r in range(len(s)):
+#     c += s[r]
+#     if c[-1] == 'D':
+#         if c[0] == c[-1] and len(c) > 2: m = min(m, len(c))
+#         c = 'D'
+# print(m)
+
+# s = open('files/24_21717.txt').readline()
+# m = 923492394
+# c = ''
+# k = 0
+# for r in range(len(s)):
+#     c += s[r]
+#     if c[-3:] == 'RSQ': k += 1
+#     if c[-1] != 'Q':
+#         while k >= 130:
+#             if k == 130: m = min(m, len(c))
+#             if c[:3] == 'RSQ': k -= 1
+#             c = c[1:]
+#     if r % 100000 == 0: print(r, len(s), m)
+# print(m)
+
+
+# s = open('files/24_28943.txt').readline()
+# c = ''
+# for z in 'AEIOUY': s = s.replace(z, 'A')
+# m = 23402034032
+# k = 0
+# for r in range(len(s)):
+#     c += s[r]
+#     if c[-2:] == '20': k += 1
+#     if c[-1] == 'A':
+#         while k >= 26:
+#             if k == 26 and c.count('A') == 1: m = min(m, len(c))
+#             if c[:2] == '20': k -= 1
+#             c = c[1:]
+#     if r % 100000 == 0: print(r, len(s), m)
+# print(m)
+
+
+
+# s = open('files/24_14512 (2).txt').readline()
+# c = ''
+# m = 0
+# for r in range(len(s)):
+#     c += s[r]
+#     if c[-1] in '0123456789':
+#         if c[-1] != c[0] and c.count('B') == c.count('C'): m = max(m ,len(c))
+#         c = c[-1]
+# print(m)
+
+
+s = open('files/24_23381.txt').readline()
+c = ''
+for z in '02468': s = s.replace(z, '0')
+m = 0
+for r in range(len(s)):
+    c += s[r]
+    if c[-1] == '0':
+        if c[0] == c[-1] and len(set(c)) == 2: m = max(m, len(c))
+        c = c[-1]
+    if r % 100000 == 0: print(r, len(s), m)
+print(m)
