@@ -5,6 +5,7 @@
 # for var in permutations('abcdefgh'):
 #     if all(str(var.index(y)+1) in tab[var.index(x)] for x, y in pic):
 #         print(*var)
+
 #2)
 # from itertools import *
 # def f(x, y, z, w):
@@ -16,7 +17,6 @@
 #         for p in permutations('xyzw'):
 #             if [f(**dict(zip(p, r))) for r in table] == [1, 1, 1]:
 #                 print(*p)
-
 #5)
 # ans = []
 # for n in range(1, 1000):

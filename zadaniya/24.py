@@ -1938,14 +1938,117 @@ from re import *
 # print(m)
 
 
-s = open('files/24_23381.txt').readline()
-c = ''
-for z in '02468': s = s.replace(z, '0')
-m = 0
-for r in range(len(s)):
-    c += s[r]
-    if c[-1] == '0':
-        if c[0] == c[-1] and len(set(c)) == 2: m = max(m, len(c))
-        c = c[-1]
-    if r % 100000 == 0: print(r, len(s), m)
-print(m)
+# s = open('files/24_23381.txt').readline()
+# c = ''
+# for z in '02468': s = s.replace(z, '0')
+# m = 0
+# for r in range(len(s)):
+#     c += s[r]
+#     if c[-1] == '0':
+#         if c[0] == c[-1] and len(set(c)) == 2: m = max(m, len(c))
+#         c = c[-1]
+#     if r % 100000 == 0: print(r, len(s), m)
+# print(m)
+
+
+# s = open('files/24_1205 (1).txt').readline()
+# c = ''
+# m = 0
+# for r in range(len(s)):
+#     c += s[r]
+#     while 'G' in c or 'W' in c or 'P' in c: c = c[1:]
+#     m = max(m, len(c))
+# print(m)
+
+
+
+# s = open('files/24_1302.txt').readline()
+# m = 0
+# c = ''
+# for r in range(len(s)):
+#     c += s[r]
+#     while 'XZZY' in c: c = c[1:]
+#     m = max(m, len(c))
+# print(m)
+
+
+# s = open('files/24_3163.txt').readline()
+# c = ''
+# m = 0
+# for r in range(len(s)):
+#     c += s[r]
+#     while 'PR' in c and 'ST' in c: c = c[1:]
+#     m = max(m, len(c))
+# print(m)
+
+
+# s = open('files/24.23_19887.txt').readline()
+# c = ''
+# for z in '2468': s = s.replace(z, '0')
+# for z in '3579': s = s.replace(z, '1')
+# m = 0
+# for r in range(len(s)):
+#     c += s[r]
+#     while '00' in c or '11' in c: c = c[1:]
+#     m = max(m, len(c))
+# print(m)
+
+
+# s = open('files/24_13085.txt').readline()
+# c = ''
+# m = 0
+# for r in range(len(s)):
+#     c += s[r]
+#     while c.count('X') > 1 or c.count('Y') > 1: c = c[1:]
+#     if c.count('X') == 1 and c.count('Y') == 1: m = max(m, len(c))
+# print(m)
+
+
+# s = open('files/24_26549 (1).txt').readline()
+# c = ''
+# m = 0
+# for r in range(len(s)):
+#     c += s[r]
+#     if c[-4:] == '2025':
+#         while c.count('2025') > 50: c = c[1:]
+#         if c.count('Y')>=140 and c.count('2025') == 50: m = max(m, len(c))
+#     if r % 100000 == 0: print(r, len(s), m)
+# print(m)
+
+
+# s = open('files/24_26078.txt').readline()
+# c = ''
+# k1 = k2 = 0
+# m = 329492349324
+# for r in range(len(s)):
+#     c += s[r]
+#     if c[-4:] == '2025': k1 += 1
+#     if c[-1] == 'W': k2 += 1
+#     while k2 >= 90:
+#         if k1>=110 and k2 == 90: m =min(m, len(c))
+#         if c[:4] == '2025': k1 -= 1
+#         if c[0] == 'W': k2 -= 1
+#         c = c[1:]
+#     if r % 100000 == 0: print(r, len(s), m)
+# print(m)
+
+
+
+# s = open('files/24_21717.txt').readline()
+# c = ''
+# k = 0
+# m = 932492934
+# for r in range(len(s)):
+#     c += s[r]
+#     if c[-3:] == 'RSQ': k += 1
+#     if c[-1] != 'Q':
+#         while k >= 130:
+#             if k == 130: m = min(m, len(c))
+#             if c[:3] == 'RSQ': k -= 1
+#             c = c[1:]
+#     if r % 100000 == 0: print(r, len(s), m)
+# print(m)
+
+
+
+

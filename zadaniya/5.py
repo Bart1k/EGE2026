@@ -324,8 +324,6 @@
 
 
 def cc(x):
-    if x == 0:
-        return '0'
     digits = '0123456789abcdef'
     s = ''
     while x > 0:

@@ -916,11 +916,3 @@ x1 = c3b[0]
 y1 = c3b[1]
 print(abs(int(x1*10000)), abs(int(y1*10000)))
 
-
-while dots:
-    cluster = [dots.pop()]
-    for p in cluster:
-        sosed = [p1 for p1 in dots if dist(p, p1)<0.5]
-        cluster.extend(sosed)
-        for p1 in sosed: dots.remove(p1)
-    B.append(cluster)

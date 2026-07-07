@@ -154,8 +154,6 @@ from functools import *
 # print((f(17258)+3*f(17257))/f(17256))
 
 
-
-
 # def f(n):
 #     if n == 3236: return 2*323800
 #     return n*f(n-1)

@@ -1320,23 +1320,23 @@ a = [int(x) for x in f]
 
 
 
-# f = open('files/26-150.txt')
-# n, m, k = [int(x) for x in f.readline().split()]
-# min_ryad = {z : m+1 for z in range(k)}
+f = open('files/26-150.txt')
+n, m, k = [int(x) for x in f.readline().split()]
+min_ryad = {z : m+1 for z in range(k)}
 
-# for s in f:
-#     r, z = [int(x) for x in s.split()]
-#     min_ryad[z] = min(min_ryad[z], r)
+for s in f:
+    r, z = [int(x) for x in s.split()]
+    min_ryad[z] = min(min_ryad[z], r)
 
-# ot = []
-# for i in range(k-1):
-#     x = min_ryad[i]
-#     y = min_ryad[i+1]
-#     z = min(x-1, y-1)
-#     ot.append(min(x-1, y-1))
-#     if z == 9991:
-#         print(i+1)
-# #print(max(ot))
+ot = []
+for i in range(k-1):
+    x = min_ryad[i]
+    y = min_ryad[i+1]
+    z = min(x-1, y-1)
+    ot.append(min(x-1, y-1))
+    if z == 9991:
+        print(i+1)
+print(max(ot))
 
 
 
@@ -2012,19 +2012,19 @@ a = [int(x) for x in f]
 
 
 
-f = open('files/26_9847.txt')
-n = int(f.readline())
-a = []
-tm = [0]*1440
-for i in f:
-    st, ed = [int(x) for x in i.split()]
-    a.append([st, ed])
+# f = open('files/26_9847.txt')
+# n = int(f.readline())
+# a = []
+# tm = [0]*1440
+# for i in f:
+#     st, ed = [int(x) for x in i.split()]
+#     a.append([st, ed])
 
-for st, ed in a:
-    for j in range(st, ed):
-        tm[j] += 1
-#print(max(tm))
+# for st, ed in a:
+#     for j in range(st, ed):
+#         tm[j] += 1
+# print(max(tm))
 
-for i in range(1440):
-    if tm[i] == 643:
-        print(i)
+# for i in range(1440):
+#     if tm[i] == 643:
+#         print(i)

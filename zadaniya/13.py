@@ -205,11 +205,30 @@ from ipaddress import *
 #     print(net)
 
 
-for mask in range(0, 33):
-    net1 = ip_network(f'157.220.185.237/{mask}', 0)
-    net2 = ip_network(f'157.220.184.230/{mask}', 0)
-    if net1 == net2:
-        for ip in net1:
-            b = f'{ip:b}'
-            if b.count('1') == 15:
-                print(mask)
+# for mask in range(0, 33):
+#     net1 = ip_network(f'157.220.185.237/{mask}', 0)
+#     net2 = ip_network(f'157.220.184.230/{mask}', 0)
+#     if net1 == net2:
+#         for ip in net1:
+#             b = f'{ip:b}'
+#             if b.count('1') == 15:
+#                 print(mask)
+
+
+from ipaddress import *
+m = []
+net = ip_network('192.168.12.207/255.192.0.0', 0)
+for ip in net:
+    b = f'{ip:b}'
+    if b.count('1') == b.count('0'):
+        m.append(ip)
+print(max(m))
+
+# net = ip_network('192.168.12.207/255.192.0.0', 0)
+# for i in range(-1, -100000, -1):
+#     ip = net[i]
+#     b = f'{ip:b}'
+#     if b.count('1') == b.count('0'):
+#         print(ip)
+#         break #192 191 254 0
+

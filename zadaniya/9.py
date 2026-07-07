@@ -56,16 +56,25 @@
 # print(min(ans))
 
 #6)
-k = 0
-for s in open('files/09-6.txt'):
-    a = [int(x) for x in s.split()]
-    a3 = [x for x in a if a.count(x) == 3]
-    a2 = [x for x in a if a.count(x) == 2]
-    a1 = [x for x in a if a.count(x) == 1]
+# k = 0
+# for s in open('files/09-6.txt'):
+#     a = [int(x) for x in s.split()]
+#     a3 = [x for x in a if a.count(x) == 3]
+#     a2 = [x for x in a if a.count(x) == 2]
+#     a1 = [x for x in a if a.count(x) == 1]
     
-    if len(a3) == 3 and len(a2) == 2 and len(a1) == 2:
-        if a3[0] > a2[0] and a3[0] > max(a1):
-            k += 1
-        elif a3[0] < a2[0] and a2[0] > max(a1):
-            k += 1
-print(k)
+#     if len(a3) == 3 and len(a2) == 2 and len(a1) == 2:
+#         if a3[0] > a2[0] and a3[0] > max(a1):
+#             k += 1
+#         elif a3[0] < a2[0] and a2[0] > max(a1):
+#             k += 1
+# print(k)
+
+
+
+def f(c, e):
+    p = str(c)
+    if c > e: return 0
+    if c == e: return 1
+    return f(c+2, e)+f(c+3, e)+f(int(p+'1'), e)
+print(f(3,12)*f(12,25))

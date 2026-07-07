@@ -849,19 +849,40 @@
 
 
 
-def p(x):
-    for i in range(2, int(x**0.5) + 1):
-        if x % i == 0:
-            return [i] + p(x//i)
-    return [x]
+# def p(x):
+#     for i in range(2, int(x**0.5) + 1):
+#         if x % i == 0:
+#             return [i] + p(x//i)
+#     return [x]
 
-k = 0
-for x in range(8192000001, 8193000000):
-    if k == 5: break
-    if len(p(x)) > 1:
-        d = sorted(set(p(x)))
-        m = min(d) + max(d)
-        if m <= 80000 or str(m).count('567') == 0 or len(p(m))!=1: continue
-        if m > 80000 and str(m).count('567') == 1 and len(p(m))==1:
-            print(x, m)
-            k += 1
+# k = 0
+# for x in range(8007494155, 8300000000):
+#     if k == 5: break
+#     if len(p(x)) > 1:
+#         d = sorted(set(p(x)))
+#         m = min(d) + max(d)
+#         if m <= 80000 or str(m).count('567') == 0 or len(p(m))!=1: continue
+#         if m > 80000 and str(m).count('567') == 1 and len(p(m))==1:
+#             print(x, m)
+#             k += 1
+
+
+
+
+# def p(x):
+#     for i in range(2, int(x**0.5)+1):
+#         if x % i == 0:
+#             return [i] + p(x//i)
+#     return [x]
+# k = 0
+# for x in range(8235235478, 8335235478):
+#     if k == 5: break
+#     d = p(x)
+#     if len(d) > 1:
+#         m = max(d)+min(d)
+#         if m > 80000 and str(m).count('567')==1 and len(p(m))==1:
+#             print(x, m)
+#             k += 1
+
+
+
